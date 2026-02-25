@@ -1,0 +1,98 @@
+version: '3.8'
+
+services:
+  # ==========================================
+  # THE NODE.JS FLEET (Challenges 1 - 5)
+  # ==========================================
+  chall-01-idor:
+    build: ./1_idor
+    ports: [ "8001:8080" ] # Changed right side to 8080
+    mem_limit: 256m
+    restart: unless-stopped
+
+  chall-02-authbypass:
+    build: ./2_authbypass
+    ports: [ "8002:8080" ] # Changed right side to 8080
+    mem_limit: 256m
+    restart: unless-stopped
+
+  chall-03-jwt:
+    build: ./3_jwt_gem
+    ports: [ "8003:8080" ] # Changed right side to 8080
+    mem_limit: 256m
+    restart: unless-stopped
+
+  chall-04-stored-xss:
+    build: ./4_stored_xss
+    ports: [ "8004:8080" ] # Changed right side to 8080
+    mem_limit: 1024m
+    restart: unless-stopped
+
+  chall-05-race-condition-node:
+    build: ./5_race_condition
+    ports: [ "8005:8080" ] # Changed right side to 8080
+    mem_limit: 256m
+    restart: unless-stopped
+
+  # ==========================================
+  # THE PHP FLEET (Challenges 6 - 15)
+  # ==========================================
+  chall-06-file-upload:
+    build: ./6_file_upload
+    ports: [ "8006:80" ]
+    mem_limit: 256m
+    restart: unless-stopped
+
+  chall-07-lfi-poison:
+    build: ./7_lfi_poisoning1
+    ports: [ "8007:80" ]
+    mem_limit: 256m
+    restart: unless-stopped
+
+  chall-08-sqli:
+    build: ./8_second_order_sqli
+    ports: [ "8008:80" ]
+    mem_limit: 256m
+    restart: unless-stopped
+
+  chall-09-graphql:
+    build: ./9_graphql_overfetching
+    ports: [ "8009:80" ]
+    mem_limit: 256m
+    restart: unless-stopped
+
+  chall-10-ssrf:
+    build: ./10_ssrf_aws
+    ports: [ "8010:80" ]
+    mem_limit: 256m
+    restart: unless-stopped
+
+  chall-11-ssti:
+    build: ./11_ssti
+    ports: [ "8011:80" ]
+    mem_limit: 256m
+    restart: unless-stopped
+
+  chall-12-deserialization:
+    build: ./12_deserialization
+    ports: [ "8012:80" ]
+    mem_limit: 256m
+    restart: unless-stopped
+
+  chall-13-race-condition-php:
+    build: ./13_race_condition
+    ports: [ "8013:80" ]
+    mem_limit: 256m
+    restart: unless-stopped
+
+  chall-14-xxe:
+    build: ./14_blind_xxe
+    ports: [ "8014:80" ]
+    mem_limit: 256m
+    restart: unless-stopped
+
+  chall-15-phar:
+    build: ./15_phar
+    ports: [ "8015:80" ]
+    mem_limit: 256m
+    restart: unless-stopped
