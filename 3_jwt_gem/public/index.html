@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mowape Identity Matrix</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="glass-panel">
+        <h1>Mowape <span>Identity</span> Matrix</h1>
+        
+        <div class="terminal-box" id="terminal">
+            > SYSTEM INITIALIZED...<br>
+            > AWAITING AUTHENTICATION PROTOCOL...<br>
+            > WARNING: CRYPTOGRAPHIC SIGNATURES REQUIRED FOR ADMIN ACCESS.<br>
+        </div>
+
+        <div class="btn-container">
+            <button onclick="requestGuestToken()">1. Init Guest Token</button>
+            <button class="btn-danger" onclick="accessVault()">2. Access Admin Vault</button>
+        </div>
+
+        <a href="/api/v1/resource?file=manual.txt" class="link-hint">[ Download User Manual ]</a>
+    </div>
+
+    <script>
+        const terminal = document.getElementById('terminal');
+
+        function logToTerminal(msg, color="#aaddcc") {
+            terminal.innerHTML += `<span style="color:${color}">> ${msg}</span><br>`;
+            terminal.scrollTop = terminal.scrollHeight;
+        }
+
+        function requestGuestToken() {
+            logToTerminal("Requesting stateless session token...");
+            fetch('/api/auth/guest')
+                .then(r => r.json())
+                .then(d => {
+                    logToTerminal(d.message, "#00ffcc");
+                    logToTerminal("Token cached in cookies. Algorithm: RS256.");
+                })
+                .catch(e => logToTerminal("CONNECTION FAILED", "#ff0055"));
+        }
+
+        function accessVault() {
+            logToTerminal("Attempting to breach vault...", "#ff0055");
+            fetch('/api/admin/vault', { method: 'POST' })
+                .then(r => r.json())
+                .then(d => {
+                    if (d.success) {
+                        logToTerminal("ACCESS GRANTED.", "#00ffcc");
+                        logToTerminal(`FLAG: ${d.flag}`, "#00ffcc");
+                        logToTerminal(`SYSTEM: ${d.data}`);
+                    } else {
+                        logToTerminal(`ERROR: ${d.error}`, "#ff0055");
+                    }
+                })
+                .catch(e => logToTerminal("NETWORK ERROR", "#ff0055"));
+        }
+    </script>
+</body>
+</html>

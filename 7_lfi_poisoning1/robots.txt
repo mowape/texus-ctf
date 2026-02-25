@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /pages/
+Disallow: /admin-portal/
+Disallow: /.env.backup
+
+# Mowape Note: Do not brute force my directories. You lack the compute power.
+# If you are looking for the flag, maybe check the backup env file.

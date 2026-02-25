@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mowape Secure Comms</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="glass-container">
+        <h1>[ MOWAPE COMMS ]</h1>
+        <p style="text-align: center;">Submit your complaints. My WAF strips all scripts. Don't bother trying.</p>
+        
+        <input type="text" id="f-title" placeholder="Subject">
+        <textarea id="f-content" rows="6" placeholder="Your feedback... (HTML permitted, Scripts blocked)"></textarea>
+        
+        <button onclick="submitFeedback()">Submit to Grid</button>
+        
+        <div id="action-area" style="display: none; margin-top: 20px;">
+            <p style="text-align: center;">Feedback ID: <span id="f-id" style="color: #fff; font-weight: bold;"></span></p>
+            <button onclick="reportToAdmin()" style="border-color: #00ffff; color: #00ffff;">Force Admin to Read</button>
+            <p style="text-align: center; font-size: 12px; color: #aaa;"><a href="/feedback/" id="view-link" target="_blank" style="color: #00ffcc;">Preview your submission</a></p>
+        </div>
+        <p id="msg"></p>
+    </div>
+
+    <script>
+        let currentId = "";
+
+        function submitFeedback() {
+            const title = document.getElementById('f-title').value;
+            const content = document.getElementById('f-content').value;
+
+            fetch('/api/feedback', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ title, content })
+            })
+            .then(r => r.json())
+            .then(d => {
+                if (d.success) {
+                    currentId = d.id;
+                    document.getElementById('msg').innerText = "Stored securely.";
+                    document.getElementById('f-id').innerText = currentId;
+                    document.getElementById('view-link').href = "/feedback/" + currentId;
+                    document.getElementById('action-area').style.display = 'block';
+                }
+            });
+        }
+
+        function reportToAdmin() {
+            document.getElementById('msg').innerText = "Pinging Mowape...";
+            fetch('/api/report', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id: currentId })
+            })
+            .then(r => r.json())
+            .then(d => {
+                document.getElementById('msg').innerText = d.message;
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /reset.php
+
+# Financial logs strictly monitored.

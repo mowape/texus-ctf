@@ -1,0 +1,29 @@
+1 idor                                  TEXUS{1d0r_m4st3r_byp4ss_n3on_43g1s}
+
+2 auth_bypass                           TEX{m0w4p3_w3b_5d41402abc4b2a76b9719d911017c592}
+
+3 jwt-confusion-gem                     TEXUS{jW7_c0nfU510n_m0w4p3_8f9c2b1a}
+
+4 stored-xss                            TEXUS{x55_70_4dm1n_c00k13_8b9c0d1e2f3a4b5c}
+
+5 race condition                        TEXUS{r4c3_c0nd1t10n_m45t3r_5q6p7o8n}
+
+6 polygot                               TEXUS{p0lygl0t_m4st3r_p13c3_8b9c0d}
+
+7 LFI_poisoning                         TEXUS{lf1_t0_rc3_l0g_p01s0n_7x8y9z}
+
+8 second_order_sqli                     TEXUS{s3c0nd_0rd3r_m4st3rm1nd_1a2b3c}
+
+9 graphql                               TEXUS{gr4phql_0v3rf3tch1ng_m4st3r_8x9y0z}
+
+10 ssrf_cloud	                        TEXUS{ssr1_m3t4d4t4_byp4ss_3x4mpl3}
+
+11 ssti	                                TEXUS{sst1_3v4l_m4st3r_1a2b3c}
+
+12 deserialization 			TEXUS{0bj3ct_1nj3ct10n_p0p_ch41n_8x9y0z}
+
+13 race_condition 			TEXUS{t0ct0u_r4c3_c0nd1t10n_m4st3r_9z8y7x}
+
+14 blind_xxe 				TEXUS{bl1nd_xx3_00b_3xfiltr4t10n_1x2y3z}
+
+15 phar 				TEXUS{ph4r_d3s3r14l1z4t10n_g0d_m0d3_1x2y3z}

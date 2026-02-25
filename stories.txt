@@ -1,0 +1,169 @@
+Challenge Name: Project MOWAPE | SECURE VAULT
+Category: Web
+Difficulty: Medium
+Briefing:
+
+"Our initial access broker managed to infiltrate the Aegis Corporation's internal network and recover a secure terminal link. The Aegis engineering team has been boasting on underground forums that their new 'Ultra Pro Max' mainframe is mathematically unhackable.
+
+They spent millions developing a military-grade, encrypted graphical interface. They claim the UI is impenetrable. But we know how corporate developers work: they spend all their budget on flashy neon frontend effects and completely forget to secure the underlying architecture.
+
+We have secured baseline access. You are dropping in as a low-level operative.
+
+Your Objective: Bypass the terminal's visual noise, escalate your privileges to Level 5, and extract the highly classified Top Secret dossier belonging to Director Nightshade.
+________________________________________________________________________________________________________________________________________________________________________________________________________________
+
+
+________________________________________________________________________________________________________________________________________________________________________________________________________________
+
+Challenge 3: The Unbreakable Vault (JWT Algorithm Confusion)
+Title: Mowape's Secure Vault
+Category: Web / Warm-Up
+Description:
+
+"Welcome to my personal vault. I saw you script kiddies playing around with basic authentication, so I decided to show you how a real cybersecurity architect builds a system.
+
+I am using industry-standard JSON Web Tokens (JWT) secured with military-grade RS256 asymmetric encryption. In fact, I believe in Kerckhoffs's principle so much that I literally left my Public Key sitting on the homepage for you to download. Go ahead, take it. Study it.
+
+You still can't do anything because you don't have my Private Key to sign a fake token. I am the admin. You are the guest. Stay in your lane."
+
+Objective: Forge an admin JWT and unlock the vault.
+
+________________________________________________________________________________________________________________________________________________________________________________________________________________
+
+Challenge 4: The Iron WAF (Stored XSS to Admin Bot)
+Title: Mowape Secure Comms
+Category: Web / Warm-Up
+Description:
+
+"Are you tired of those generic, easily bypassed web filters? Me too. That is why I built the Mowape Custom Web Application Firewall (WAF) for my new Secure Comms platform.
+
+Go ahead, try to fire your little <script>alert(1)</script> payloads into my feedback form. My WAF will chew them up and spit them out. It completely strips script tags from existence.
+
+If you have a problem with it, submit a ticket. My highly privileged, automated Admin Bot personally logs in and reads every single piece of feedback you submit. But don't bother trying to steal his session cookie—my WAF protects him, too."
+
+Objective: Bypass the WAF, execute JavaScript in the Admin Bot's browser, and exfiltrate his flag cookie.
+
+________________________________________________________________________________________________________________________________________________________________________________________________________________
+
+Challenge 5: The VIP Lounge (Logic & Race Condition)
+Title: Mowape Quantum Exchange
+Category: Web / Warm-Up
+Description:
+
+"Welcome to the Quantum Exchange. It is a highly exclusive, ethereal VIP lounge for elite individuals.
+
+Looking at your account, you clearly don't belong here. Since I pity you, I have authorized a 'One-Time Peasant Stimulus' of 50 Star-Credits to your account. Enjoy it.
+
+The only item actually worth buying here is the Mowape Black Card, which holds the ultimate flag. Unfortunately for you, it costs 500 Star-Credits. My backend logic is mathematically flawless—you cannot buy negative items, you cannot change the price, and you can only click the stimulus button once. Enjoy staring at the Black Card you will never afford."
+
+Objective: Exploit the server's backend processing to acquire 500 Star-Credits and purchase the Black Card.
+
+________________________________________________________________________________________________________________________________________________________________________________________________________________
+
+Challenge 6: The Cipher Gate
+Difficulty: Medium
+Category: Web / Cryptography
+Description:
+
+"Stateless authentication is the future. I have engineered a custom JWT issuance portal for internal operatives. The encryption is standard, but the implementation is flawless. Don't bother trying to brute-force the mainframe; you aren't getting in without a valid admin signature." — Mowape, Lead Architect
+
+Objective: Elevate your privileges and access the restricted administrative dashboard.
+
+________________________________________________________________________________________________________________________________________________________________________________________________________________
+
+Challenge 7: The Blind Oracle
+Difficulty: Medium / Hard
+Category: Web / Database
+Description:
+
+"Classic SQL injection is a vulnerability for amateurs. The Oracle database behind this login portal does not reflect errors, and it certainly does not dump table data to the screen. It is entirely blind. You can ask it questions, but it will only ever give you silence." — Mowape
+
+Objective: The flag is stored in the admin_credentials table. Extract it without seeing the output.
+
+________________________________________________________________________________________________________________________________________________________________________________________________________________
+
+Challenge 8: The Ghost Reference
+Difficulty: Hard
+Category: Web / Access Control
+Description:
+
+"Direct object references are strictly monitored. You cannot simply change an ID in the URL to view another user's profile; the authorization matrix will catch you. However, our new mass-assignment API handles complex JSON objects for rapid profile updates."
+
+Objective: Bypass the object-level authorization matrix and read the hidden flag assigned to the System_Admin account.
+
+________________________________________________________________________________________________________________________________________________________________________________________________________________
+
+Challenge 9: The Mowape Nexus
+Difficulty: Hard
+Category: Web / API Architecture
+Description:
+
+"REST is dead. Evolve or die. The Mowape Nexus uses a singular, mathematically strict Graph endpoint. The frontend UI only queries the exact data it needs for the Operative Directory. Mutations are mathematically locked. Read-only access is granted." — Mowape
+
+Objective: The Operative Directory hides classified information. Understand how the Graph processes data, map the architecture, and extract the restricted fields.
+
+________________________________________________________________________________________________________________________________________________________________________________________________________________
+
+Challenge 10: Mowape Cloud Observability
+Difficulty: Hard
+Category: Web / SSRF
+Description:
+
+"This is an internal DevOps diagnostic node. It performs external webhook health checks. Do not attempt to scan my internal cloud infrastructure. My WAF strictly blacklists the AWS Metadata IP and all internal loopbacks. I wrote the string-matching filter myself; it is mathematically perfect." — Mowape, Lead Cloud Engineer
+
+Objective: Bypass the application WAF, query the internal AWS EC2 metadata endpoint, enumerate the active IAM role, and extract its privileged credentials.
+
+________________________________________________________________________________________________________________________________________________________________________________________________________________
+
+Challenge 11: M-Core Notification Engine
+Difficulty: Hard
+Category: Web / Server-Side Template Injection (SSTI)
+Description:
+
+"We dropped third-party template engines because they were too slow. Our custom M-Core compiler resolves tags dynamically via native execution. Standard RCE functions have been blacklisted. Script kiddies will fail here." — Mowape
+
+Objective: Identify the custom template engine vulnerability, bypass the function blacklist, enumerate the file system, and read the randomly named flag file.
+
+________________________________________________________________________________________________________________________________________________________________________________________________________________
+
+Challenge 12: Forensic Audit Terminal
+Difficulty: Deep Water / Very Hard
+Category: Web / Insecure Deserialization
+Description:
+
+"Data is code. The Forensic Audit Terminal manages session state via serialized objects. Because I value transparency in my architecture, the core classes are available for internal review. Do not attempt lazy boolean manipulation on the session cookies; the WAF will catch you." — Mowape
+
+Objective: Review the provided source code, craft a custom Property-Oriented Programming (POP) chain, and achieve Remote Code Execution to read the hidden flag.
+
+________________________________________________________________________________________________________________________________________________________________________________________________________________
+
+Challenge 13: Aetheris Quantum Ledger
+Difficulty: Deep Water / Very Hard
+Category: Web / Race Condition (TOCTOU)
+Description:
+
+"The Aetheris Quantum Ledger is an asynchronous financial system. Math is absolute here. Negative value injections and SQL syntax will be instantly rejected by the quantum parser. You have been granted a one-time welcome token: APEX-WELCOME (Value: 500 Q-Credits). Use it wisely."
+
+Objective: The Classified Blueprint costs 2,500 Q-Credits. Exploit the asynchronous nature of the ledger to bypass the single-use token restriction and inflate your balance.
+
+________________________________________________________________________________________________________________________________________________________________________________________________________________
+
+Challenge 14: B2B Supply Chain Gateway
+Difficulty: Apex / Insane
+Category: Web / Blind XXE
+Description:
+
+"This monolithic terminal processes Level-1 XML supply manifests. Output data is routed internally to the mainframe; absolutely no data reflection is authorized for external vendor terminals. The legacy system_key.php file remains in the web root for reverse compatibility."
+
+Objective: Exploit the Blind XML parser. Since the server will not reflect data to you, you must force the mainframe to extract the PHP key and send it to an external server you control.
+
+________________________________________________________________________________________________________________________________________________________________________________________________________________
+
+Challenge 15: PhantomTrace Neural Core
+Difficulty: Apex / Insane
+Category: Web / Exploit Chain (PHAR Deserialization)
+Description:
+
+"PhantomTrace is a self-aware, autonomous endpoint. The Neural Core only accepts verified visual matrices (JPG/PNG). Executable code uploads are strictly denied. Stream wrappers are locked. You are facing the absolute peak of system architecture." — Mowape
+
+Objective: Bypass the visual matrix upload filter, weaponize the internal diagnostic tool, and achieve RCE without the use of standard deserialization functions. The core engine blueprint is attached for your final audit.

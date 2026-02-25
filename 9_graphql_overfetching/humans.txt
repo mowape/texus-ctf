@@ -1,0 +1,5 @@
+/* MOWAPE NEXUS ARCHITECTURE */
+Architect: Mowape
+Version: Nexus API v2.0
+Protocol: GraphQL (Single Endpoint)
+Security: All data is strictly typed. Mutations are strictly disabled. Read-only access granted to low-level operatives.

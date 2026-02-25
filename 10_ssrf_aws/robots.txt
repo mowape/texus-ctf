@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /aws-config.bak
+Disallow: /internal-api/
+
+# Mowape Note: Do not scan my cloud infrastructure. My WAF is watching.

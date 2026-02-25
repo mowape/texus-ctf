@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOWAPE FOREVER</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; background: #050505; color: #0ff; font-family: 'Share Tech Mono', monospace; overflow: hidden; }
+        canvas { display: block; position: absolute; top: 0; left: 0; z-index: 1; opacity: 0.4; }
+        
+        #boot-screen { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 50; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .boot-text { font-size: 1.2rem; margin: 5px; text-shadow: 0 0 5px #0ff; }
+        
+        #main-ui { position: relative; z-index: 10; display: none; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; }
+        
+        .glass-panel {
+            background: rgba(10, 25, 47, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.1), inset 0 0 20px rgba(0, 255, 255, 0.05);
+            border-radius: 15px;
+            width: 80%; max-width: 800px; padding: 40px; position: relative;
+        }
+        
+        .header { display: flex; justify-content: space-between; border-bottom: 2px solid #0ff; padding-bottom: 10px; margin-bottom: 20px; }
+        .header h1 { margin: 0; font-size: 1.8rem; text-shadow: 0 0 10px #0ff; letter-spacing: 2px; }
+        .status-box { background: rgba(0, 255, 255, 0.1); padding: 5px 15px; border-radius: 5px; border: 1px solid #0ff; animation: pulse 2s infinite; }
+        
+        .terminal-output {
+            background: rgba(0, 0, 0, 0.8); padding: 20px; border-radius: 5px; border-left: 4px solid #b026ff;
+            height: 250px; overflow-y: auto; color: #e6e6e6; line-height: 1.6; font-size: 1.1rem;
+        }
+        
+        .btn-fetch {
+            background: transparent; color: #0ff; border: 1px solid #0ff; padding: 10px 20px; margin-top: 20px;
+            font-family: inherit; font-size: 1.2rem; cursor: pointer; transition: 0.3s; text-transform: uppercase; letter-spacing: 2px;
+        }
+        .btn-fetch:hover { background: #0ff; color: #000; box-shadow: 0 0 15px #0ff; }
+        
+        .highlight { color: #b026ff; text-shadow: 0 0 5px #b026ff; font-weight: bold; }
+        
+        @keyframes pulse { 0% { box-shadow: 0 0 5px #0ff; } 50% { box-shadow: 0 0 20px #0ff; } 100% { box-shadow: 0 0 5px #0ff; } }
+    </style>
+</head>
+<body>
+
+    <div id="boot-screen">
+        <div class="boot-text" id="bt1"></div>
+        <div class="boot-text" id="bt2"></div>
+        <div class="boot-text" id="bt3"></div>
+    </div>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <div id="main-ui" style="opacity: 0;">
+        <div class="glass-panel">
+            <div class="header">
+                <h1>MOWAPE // SECURE VAULT</h1>
+                <div class="status-box">SYSTEM: ONLINE</div>
+            </div>
+            
+            <p>Welcome, Operative. Your local parameters are locked.</p>
+            <p>Target ID: <span class="highlight">8042</span> | Clearance: <span class="highlight">Level 1</span></p>
+            
+            <button class="btn-fetch" onclick="fetchDossier()">Initialize Data Transfer</button>
+            
+            <div style="margin-top: 20px;">
+                <div class="terminal-output" id="output">
+                    > Awaiting command...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const sleep = ms => new Promise(r => setTimeout(r, ms));
+        async function runBoot() {
+            const b1 = document.getElementById('bt1'); const b2 = document.getElementById('bt2'); const b3 = document.getElementById('bt3');
+            await sleep(500); b1.innerText = "INITIALIZING KERNEL DRIVERS...";
+            await sleep(800); b2.innerText = "ESTABLISHING ENCRYPTED UPLINK...";
+            await sleep(1000); b3.innerText = "BYPASSING MAINFRAME FIREWALLS... SUCCESS.";
+            await sleep(600);
+            document.getElementById('boot-screen').style.display = 'none';
+            document.getElementById('main-ui').style.opacity = '1';
+        }
+        runBoot();
+
+        async function fetchDossier() {
+            const out = document.getElementById('output');
+            out.innerHTML = "> Fetching dossier for ID: 8042 at Clearance: 1...<br>";
+            
+            try {
+                // Here is the IDOR vulnerability staring them in the face in the source code
+                const response = await fetch('/api/v1/vault/dossier?employee_id=8042&clearance_level=1');
+                const data = await response.json();
+                out.innerHTML += `<span style="color:#0ff;">> Response Code: ${response.status}</span><br>`;
+                out.innerHTML += `<span style="color:#0f0;">> ${JSON.stringify(data, null, 2)}</span>`;
+            } catch (err) {
+                out.innerHTML += `<span style="color:red;">> ERROR: CONNECTION LOST</span>`;
+            }
+        }
+
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        const letters = '0123456789ABCDEF'.split('');
+        const fontSize = 14; const columns = canvas.width / fontSize;
+        const drops = []; for(let x = 0; x < columns; x++) drops[x] = 1;
+        
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#0F0'; ctx.font = fontSize + 'px arial';
+            for(let i = 0; i < drops.length; i++) {
+                const text = letters[Math.floor(Math.random() * letters.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                if(drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+        setInterval(drawMatrix, 33);
+    </script>
+</body>
+</html>

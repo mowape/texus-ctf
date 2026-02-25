@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Console</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="admin">
+
+<div class="container">
+  <h2>Administrator Console</h2>
+
+  <input id="u">
+  <input id="p" type="password">
+  <button onclick="login()">Login</button>
+
+  <table id="orders" class="hidden">
+    <thead>
+      <tr>
+        <th>User</th>
+        <th>Item</th>
+        <th>Status</th>
+        <th>Flag</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <p id="msg"></p>
+</div>
+
+<script>
+function login() {
+  fetch("/api/admin/login", {
+    method: "POST",
+    credentials: "include",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ username: u.value, password: p.value })
+  })
+  .then(r=>r.json())
+  .then(d=>{
+    if (d.message) loadOrders();
+    else msg.innerText = d.error;
+  });
+}
+
+function loadOrders() {
+  fetch("/api/admin/orders", { credentials: "include" })
+    .then(r=>r.json())
+    .then(data=>{
+      orders.classList.remove("hidden");
+      const tbody = orders.querySelector("tbody");
+      tbody.innerHTML = "";
+      data.forEach(o=>{
+        tbody.innerHTML += `
+          <tr>
+            <td>${o.user}</td>
+            <td>${o.item}</td>
+            <td>${o.status}</td>
+            <td>${o.flag}</td>
+          </tr>`;
+      });
+    });
+}
+</script>
+
+</body>
+</html>

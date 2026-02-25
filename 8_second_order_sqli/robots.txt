@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /database-admin/
+Disallow: /schema.sql.bak
+
+# Mowape Note: Keep your automated scanners away from my cartel.

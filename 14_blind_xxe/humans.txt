@@ -1,0 +1,3 @@
+/* VENDOR INTEGRATION NODE */
+Protocol: XML / SOAP
+Note to DevOps: The legacy 'system_key.php' file must remain in the web root. Ensure the parser uses base64 filters if internal debugging is required.

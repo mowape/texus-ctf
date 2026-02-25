@@ -1,0 +1,189 @@
+:root {
+    --cyan: #00f0ff;
+    --magenta: #ff003c;
+    --bg-dark: #050508;
+    --glass-bg: rgba(10, 15, 25, 0.65);
+    --glass-border: rgba(0, 240, 255, 0.25);
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background-color: var(--bg-dark);
+    font-family: 'Share Tech Mono', monospace;
+    color: #e0e0e0;
+    overflow: hidden;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    top: -50%; left: -50%; width: 200%; height: 200%;
+    background-image: 
+        linear-gradient(var(--glass-border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--glass-border) 1px, transparent 1px);
+    background-size: 50px 50px;
+    transform: perspective(600px) rotateX(60deg) translateY(-100px) translateZ(-200px);
+    animation: panGrid 15s linear infinite;
+    z-index: -1;
+}
+
+@keyframes panGrid {
+    0% { transform: perspective(600px) rotateX(60deg) translateY(0) translateZ(-200px); }
+    100% { transform: perspective(600px) rotateX(60deg) translateY(50px) translateZ(-200px); }
+}
+
+.scanlines {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.1));
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 999;
+}
+
+.ui-wrapper {
+    display: flex;
+    height: 100vh;
+    padding: 40px;
+    box-sizing: border-box;
+    gap: 30px;
+}
+
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.05), inset 0 0 20px rgba(0, 240, 255, 0.05);
+    border-radius: 4px;
+    position: relative;
+}
+
+.sidebar {
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+}
+
+.brand {
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+.brand h2 {
+    font-family: 'Rajdhani', sans-serif;
+    color: var(--cyan);
+    margin: 0;
+    font-size: 28px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px var(--cyan);
+}
+
+.version { color: var(--magenta); font-size: 12px; }
+
+.cyber-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    flex-grow: 1;
+}
+
+.nav-item {
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-left: 3px solid transparent;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.nav-hex { color: var(--cyan); margin-right: 10px; }
+
+.nav-item:hover {
+    border-left: 3px solid var(--cyan);
+    background: rgba(0, 240, 255, 0.1);
+    box-shadow: inset 20px 0 20px -20px var(--cyan);
+}
+
+.system-status {
+    font-size: 12px;
+    border-top: 1px solid var(--glass-border);
+    padding-top: 20px;
+}
+
+.status-green { color: #00ff66; text-shadow: 0 0 5px #00ff66; }
+
+.display-core {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.display-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 30px;
+    border-bottom: 1px solid var(--glass-border);
+    background: rgba(0, 240, 255, 0.05);
+}
+
+.label { color: var(--cyan); font-size: 12px; }
+.value { color: #fff; font-weight: bold; margin-left: 10px; }
+
+.data-stream {
+    padding: 40px;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-y: auto;
+}
+
+.mowape-msg {
+    color: var(--magenta);
+    border-left: 4px solid var(--magenta);
+    padding: 15px;
+    background: rgba(255, 0, 60, 0.1);
+}
+
+.glitch-error {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 40px;
+    font-weight: bold;
+    color: #fff;
+    position: relative;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px var(--magenta);
+}
+
+.glitch-error::before, .glitch-error::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+}
+
+.glitch-error::before {
+    left: 2px;
+    text-shadow: -2px 0 var(--cyan);
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+
+.glitch-error::after {
+    left: -2px;
+    text-shadow: -2px 0 var(--magenta);
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% { clip: rect(32px, 9999px, 28px, 0); }
+    20% { clip: rect(13px, 9999px, 98px, 0); }
+    40% { clip: rect(65px, 9999px, 15px, 0); }
+    60% { clip: rect(82px, 9999px, 53px, 0); }
+    80% { clip: rect(2px, 9999px, 83px, 0); }
+    100% { clip: rect(45px, 9999px, 29px, 0); }
+}

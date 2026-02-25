@@ -1,0 +1,9 @@
+/* TEAM */
+Lead Architect: Mowape
+Security Engineer: Mowape
+Database Admin: Mowape
+
+/* SITE */
+Standards: HTML5, CSS3, PHP8
+Components: Custom LFI-Proof Router v1.0
+Logging: Custom Mowape Analytics Engine (mowape_access.log)

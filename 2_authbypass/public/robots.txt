@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin
+Disallow: /internal
+
+
+
+you really thought you got something here cuhhhhhh.......

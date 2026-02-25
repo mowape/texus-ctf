@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /rest/api/v1/
+Disallow: /swagger-ui/
+
+# Mowape Note: Stop scanning for archaic architecture. The Nexus is singular.

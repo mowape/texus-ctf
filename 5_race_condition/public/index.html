@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mowape Quantum Exchange</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="glass-panel">
+        <h1>QUANTUM EXCHANGE</h1>
+        <div class="subtitle">Mowape VIP Lounge</div>
+
+        <div class="balance-box">
+            <div style="font-size: 12px; color: #a09fa4; margin-bottom: 10px;">AVAILABLE STAR-CREDITS</div>
+            <h2 id="balance-display">0</h2>
+        </div>
+
+        <button onclick="claimStimulus()">Claim Peasant Stimulus (50 CR)</button>
+        
+        <hr style="border-color: rgba(255,255,255,0.1); margin: 30px 0;">
+        
+        <div style="font-size: 12px; color: #a09fa4; margin-bottom: 15px;">EXCHANGE VAULT</div>
+        
+        <button class="buy-btn" onclick="buyCard()">Acquire Mowape Black Card (500 CR)</button>
+
+        <div id="msg-box"></div>
+    </div>
+
+    <script>
+        function updateBalance() {
+            fetch('/api/balance')
+                .then(r => r.json())
+                .then(d => {
+                    document.getElementById('balance-display').innerText = d.balance;
+                });
+        }
+
+        function showMessage(msg, isSuccess = false) {
+            const box = document.getElementById('msg-box');
+            box.innerText = msg;
+            if (isSuccess) box.classList.add('success-msg');
+            else box.classList.remove('success-msg');
+        }
+
+        function claimStimulus() {
+            fetch('/api/stimulus', { method: 'POST' })
+                .then(r => r.json())
+                .then(d => {
+                    if (d.success) {
+                        showMessage(d.message, true);
+                        updateBalance();
+                    } else {
+                        showMessage(d.error);
+                    }
+                });
+        }
+
+        function buyCard() {
+            fetch('/api/buy', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ item: 'black_card', quantity: 1, price: 500 })
+            })
+            .then(r => r.json())
+            .then(d => {
+                if (d.flag) {
+                    showMessage("FLAG: " + d.flag + "\n\n" + d.message, true);
+                } else if (d.error) {
+                    showMessage(d.error);
+                }
+            });
+        }
+
+        updateBalance();
+    </script>
+</body>
+</html>

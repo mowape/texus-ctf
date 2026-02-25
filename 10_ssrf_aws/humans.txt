@@ -1,0 +1,4 @@
+/* MOWAPE CLOUD ARCHITECTURE */
+Architect: Mowape
+Role: Lead Cloud Engineer
+DevOps Note: Our Webhook Tester strictly blacklists the AWS Metadata IP (169.254.169.254) and localhost. I wrote the string-matching filter myself; it is mathematically perfect.

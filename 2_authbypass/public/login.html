@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>User Login</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header>
+  <h1>User Access</h1>
+</header>
+
+<div class="container">
+  <input id="u" placeholder="Username">
+  <input id="p" type="password" placeholder="Password">
+
+  <button onclick="login()">Login</button>
+  <button onclick="register()">Register</button>
+
+  <p id="msg"></p>
+</div>
+
+<script>
+function login() {
+  fetch("/api/login", {
+    method: "POST",
+    credentials: "include",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ username: u.value, password: p.value })
+  })
+  .then(r=>r.json())
+  .then(d=>{
+    if (d.message) window.location.href = "/";
+    else msg.innerText = d.error;
+  });
+}
+
+function register() {
+  fetch("/api/register", {
+    method: "POST",
+    credentials: "include",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ username: u.value, password: p.value })
+  })
+  .then(r=>r.json())
+  .then(d=>{
+    msg.innerText = d.message || d.error;
+  });
+}
+</script>
+
+</body>
+</html>

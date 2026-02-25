@@ -1,0 +1,3 @@
+/* M-CORE NOTIFICATION ARCHITECTURE */
+Engine: M-Core Custom Templating v1.0
+Notes: We dropped third-party engines because they were too slow. Our custom compiler resolves tags dynamically via native execution.

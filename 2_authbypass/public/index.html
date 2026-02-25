@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>KittyDelights</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header>
+  <h1>🐱 KittyDelights – Premium Cat Food</h1>
+</header>
+
+<div class="container">
+  <p class="hint">Order more to succeed.</p>
+
+  <div class="products">
+    <div class="product">
+      <h3>Tuna Feast</h3>
+      <button onclick="order('Tuna Feast')">Add to Cart</button>
+    </div>
+    <div class="product">
+      <h3>Salmon Crunch</h3>
+      <button onclick="order('Salmon Crunch')">Add to Cart</button>
+    </div>
+  </div>
+
+  <p id="msg"></p>
+</div>
+
+<script>
+function order(item) {
+  fetch("/api/order", {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ item })
+  })
+  .then(r => {
+    if (r.status === 401) {
+      window.location.href = "/login.html";
+      return;
+    }
+    return r.json();
+  })
+  .then(d => {
+    if (d) msg.innerText = d.message;
+  });
+}
+</script>
+
+</body>
+</html>

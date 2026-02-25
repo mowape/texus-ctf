@@ -1,0 +1,5 @@
+CREATE TABLE script_kiddies (
+    id INTEGER PRIMARY KEY,
+    status TEXT DEFAULT 'incinerated'
+);
+-- Mowape: "You thought I'd leave my schema lying around? Fake Flag: TEXUS{f4k3_sch3m4_dump_101010}"
